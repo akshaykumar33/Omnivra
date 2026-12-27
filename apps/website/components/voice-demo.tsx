@@ -313,7 +313,7 @@ export function VoiceDemo() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#1c1a17]/90 backdrop-blur-2xl shadow-[0_20px_60px_-15px_rgba(10,8,6,0.85)]">
+    <div className="relative overflow-hidden rounded-2xl border border-subtle bg-surface backdrop-blur-2xl shadow-[0_20px_60px_-15px_rgba(10,8,6,0.85)]">
       {/* Specular top-edge shine */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d96b43]/35 to-transparent" />
 
@@ -325,7 +325,7 @@ export function VoiceDemo() {
       />
 
       {/* Top Header: Cyberdeck Terminal Controls */}
-      <header className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-black/25 px-5 py-3">
+      <header className="relative flex flex-wrap items-center justify-between gap-3 border-b border-subtle bg-raised px-5 py-3">
         <div className="flex items-center gap-3">
           {/* Terminal status LEDs */}
           <div
@@ -337,7 +337,7 @@ export function VoiceDemo() {
             <span className="h-2.5 w-2.5 rounded-full bg-lime-500/80 shadow-[0_0_8px_rgba(101,163,13,0.5)]" />
           </div>
 
-          <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-[#141210] p-1 shadow-inner">
+          <div className="flex items-center gap-1 rounded-xl border border-subtle bg-surface p-1 shadow-inner">
             <button
               type="button"
               onClick={() => {
@@ -501,7 +501,7 @@ export function VoiceDemo() {
               onPointerDown={handlePadPointerDown}
               onPointerMove={handlePadPointerMove}
               onPointerUp={handlePadPointerUp}
-              className="relative flex h-40 w-full cursor-crosshair flex-col items-center justify-center overflow-hidden rounded-xl border border-purple-500/30 bg-[#070811] shadow-[inset_0_0_30px_rgba(168,85,247,0.12)] select-none transition-colors hover:border-purple-400"
+              className="relative flex h-40 w-full cursor-crosshair flex-col items-center justify-center overflow-hidden rounded-xl border border-purple-500/30 bg-surface shadow-[inset_0_0_30px_rgba(168,85,247,0.12)] select-none transition-colors hover:border-purple-400"
             >
               {/* High-tech Cyber Grid */}
               <div
@@ -580,7 +580,7 @@ export function VoiceDemo() {
                     );
                     triggerAction(cmd.label, cmd.run, "Gesture");
                   }}
-                  className="group flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#24211d] px-3.5 py-2.5 text-[12px] font-medium shadow-sm transition-all hover:border-amber-400/60 hover:bg-[#2c2823] hover:shadow-[0_0_16px_rgba(217,119,6,0.2)] active:translate-y-px"
+                  className="group flex items-center justify-between rounded-xl border border-subtle bg-raised px-3.5 py-2.5 text-[12px] font-medium shadow-sm transition-all hover:border-amber-400/60 hover:bg-raised hover:shadow-[0_0_16px_rgba(217,119,6,0.2)] active:translate-y-px"
                 >
                   <span className="font-semibold text-amber-300 group-hover:text-amber-200">
                     {cmd.gestureName}
@@ -597,7 +597,7 @@ export function VoiceDemo() {
         {/* TAB 3: KEYBOARD / SHORTCUTS */}
         {tab === "keyboard" && (
           <div className="flex flex-col gap-3">
-            <div className="rounded-xl border border-white/[0.08] bg-[#141210] p-4 shadow-inner">
+            <div className="rounded-xl border border-subtle bg-surface p-4 shadow-inner">
               <div className="flex items-center justify-between">
                 <span className="label-mono text-[10.5px] text-orange-400">
                   Global Physical Switches

@@ -63,44 +63,61 @@
  */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg-base: #faf8f5;
-    --bg-surface: #ffffff;
-    --bg-raised: #f3efe6;
-    --border-subtle: #e8e2d5;
+    --bg-base: #f0e5d6;
+    --bg-surface: #fcf7f0;
+    --bg-raised: #f5ebdd;
+    --border-subtle: #e2d3be;
     --border-focus: #c85a32;
-    --text-primary: #1f1d1a;
-    --text-muted: #6e675d;
+    --text-primary: #2a2018;
+    --text-muted: #64543f;
     --accent-primary: #c85a32;
     --status-active: #2e7d32;
     --status-warning: #b45309;
     --status-danger: #b91c1c;
 
-    --hue-voice: #b84f29;
-    --hue-gesture: #b45309;
-    --hue-gaze: #4d7c0f;
-    --hue-face: #b45309;
-    --hue-input: #b84f29;
+    --hue-voice: #a33f1b;
+    --hue-gesture: #8f4406;
+    --hue-gaze: #41680c;
+    --hue-face: #8f4406;
+    --hue-input: #a33f1b;
   }
 }
 
 :root[data-theme="light"] {
-  --bg-base: #faf8f5;
-  --bg-surface: #ffffff;
-  --bg-raised: #f3efe6;
-  --border-subtle: #e8e2d5;
-  --border-focus: #c85a32;
-  --text-primary: #1f1d1a;
-  --text-muted: #6e675d;
-  --accent-primary: #c85a32;
+  --bg-base: #f0e5d6;
+  --bg-surface: #fcf7f0;
+  --bg-raised: #f5ebdd;
+  --border-subtle: #e2d3be;
+  --border-focus: #a33f1b;
+  --text-primary: #2a2018;
+  --text-muted: #64543f;
+  --accent-primary: #a33f1b;
+  color-scheme: light;
+  --shade: 104 66 28;
+  --clay:
+    0 22px 40px -18px rgb(var(--shade) / 0.42),
+    0 4px 10px rgb(var(--shade) / 0.1),
+    inset 0 -7px 14px rgb(var(--shade) / 0.12),
+    inset 0 6px 10px rgb(255 255 255 / 0.95);
+  --clay-small:
+    0 8px 14px -6px rgb(var(--shade) / 0.36),
+    inset 0 -4px 7px rgb(var(--shade) / 0.13),
+    inset 0 3px 5px rgb(255 255 255 / 0.95);
+  --clay-accent:
+    0 12px 20px -8px rgb(163 63 27 / 0.6), inset 0 -5px 9px rgb(88 24 0 / 0.38),
+    inset 0 4px 6px rgb(255 255 255 / 0.3);
+  --dent:
+    inset 0 4px 9px rgb(var(--shade) / 0.22),
+    inset 0 -3px 5px rgb(255 255 255 / 0.85);
   --status-active: #2e7d32;
   --status-warning: #b45309;
   --status-danger: #b91c1c;
 
-  --hue-voice: #b84f29;
-  --hue-gesture: #b45309;
-  --hue-gaze: #4d7c0f;
-  --hue-face: #b45309;
-  --hue-input: #b84f29;
+  --hue-voice: #a33f1b;
+  --hue-gesture: #8f4406;
+  --hue-gaze: #41680c;
+  --hue-face: #8f4406;
+  --hue-input: #a33f1b;
 }
 
 :root[data-theme="dark"] {
@@ -313,10 +330,8 @@
     will-change: transform;
   }
 
-  @media (prefers-color-scheme: light) {
-    .aurora__blob {
-      opacity: 0.25;
-    }
+  :root[data-theme="light"] .aurora__blob {
+    opacity: 0.12;
   }
 
   .aurora__blob--one {
@@ -488,7 +503,8 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 250, 240, 0.15),
     0 0 20px -2px var(--glow, var(--accent-primary)),
-    0 16px 48px -12px color-mix(in srgb, var(--glow, var(--accent-primary)) 45%, transparent);
+    0 16px 48px -12px
+      color-mix(in srgb, var(--glow, var(--accent-primary)) 45%, transparent);
 }
 
 /*
@@ -507,4 +523,59 @@
   .aurora__blob {
     animation: none !important;
   }
+}
+
+/* Clay surfaces for the light theme: lit from above, soft drop below. */
+:root[data-theme="light"] .card-luminous {
+  background: var(--bg-surface);
+  backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: var(--clay);
+  border-radius: 28px;
+}
+:root[data-theme="light"] .card-luminous .card-luminous {
+  box-shadow: var(--clay-small);
+  border-radius: 18px;
+}
+:root[data-theme="light"]
+  :is(.glow-soft, .glow-strong, .glow-neon):not(.bg-accent) {
+  box-shadow: var(--clay-small);
+}
+:root[data-theme="light"] .bg-accent {
+  box-shadow: var(--clay-accent);
+}
+
+/* The modality chips and badges were tuned for the dark surface; on light they need ink and a pale base. */
+:root[data-theme="light"] :is([class*="text-orange-"], [class*="text-amber-"]) {
+  color: var(--hue-voice);
+}
+:root[data-theme="light"] [class*="text-lime-"] {
+  color: var(--hue-gaze);
+}
+:root[data-theme="light"] [class*="text-stone-"] {
+  color: var(--text-muted);
+}
+:root[data-theme="light"]
+  :is(
+    [class*="bg-orange-950"],
+    [class*="bg-amber-950"],
+    [class*="bg-lime-950"],
+    [class*="bg-stone-900"],
+    [class*="bg-stone-950"]
+  ) {
+  background-color: var(--bg-raised);
+}
+:root[data-theme="light"] [class*="to-stone-950"] {
+  background-image: none;
+  background-color: var(--bg-raised);
+}
+:root[data-theme="light"] .text-active {
+  color: #1f5f24;
+}
+:root[data-theme="light"] .text-spectrum {
+  background: none;
+  color: var(--accent-primary);
+}
+:root[data-theme="light"] [class*="data-[active=true]:bg-active"] {
+  color: #1f5f24;
 }
