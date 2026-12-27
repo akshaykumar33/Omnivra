@@ -533,7 +533,7 @@ export function Bench() {
             onPointerDown={onPointerDown}
             onPointerUp={onPointerUp}
             data-armed={armed}
-            className="cyber-grid relative mt-6 flex min-h-[6rem] w-full touch-none flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-orange-600/30 bg-[#141210] p-4 text-center shadow-[inset_0_0_24px_rgba(200,90,50,0.1)] transition-all data-[armed=true]:border-orange-400 data-[armed=true]:shadow-[0_0_20px_rgba(217,107,67,0.3)] focus-visible:border-orange-400"
+            className="cyber-grid relative mt-6 flex min-h-[6rem] w-full touch-none flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-orange-600/30 bg-surface p-4 text-center shadow-[inset_0_0_24px_rgba(200,90,50,0.1)] transition-all data-[armed=true]:border-orange-400 data-[armed=true]:shadow-[0_0_20px_rgba(217,107,67,0.3)] focus-visible:border-orange-400"
           >
             {/* Corner reticles */}
             <span
@@ -592,7 +592,7 @@ export function Bench() {
         </div>
 
         {/* Right: Live Event Bus Stream */}
-        <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#1c1a17]/90 p-6 shadow-2xl backdrop-blur-xl">
+        <div className="flex h-full flex-col justify-between rounded-2xl border border-subtle bg-surface p-6 shadow-2xl backdrop-blur-xl">
           <div>
             <div className="flex items-center justify-between border-b border-subtle/70 pb-3">
               <div className="flex items-center gap-2">
